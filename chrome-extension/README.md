@@ -38,7 +38,7 @@ Install and start NASDrop on the NAS. Open its web portal, create or confirm you
 
 ### 2. Download and extract the extension
 
-Download the separately supplied **NASDrop-Chrome-0.5.16.zip** release. After a matching GitHub release is published, use its asset rather than GitHub's automatically generated **Source code (zip)** or the Synology `.spk` installer.
+Download [NASDrop-Chrome-0.5.16.zip](https://github.com/littleweirdlab0514-web/NASDROP/releases/download/v0.9.30-5/NASDrop-Chrome-0.5.16.zip) and optionally verify the [SHA-256 checksum](https://github.com/littleweirdlab0514-web/NASDROP/releases/download/v0.9.30-5/NASDrop-Chrome-0.5.16.zip.sha256).
 
 Extract the entire ZIP into a permanent folder such as `C:\Tools\NASDrop-Chrome`. Do not run files inside the ZIP or select the ZIP itself. The folder you will select must contain `manifest.json`, `background.js`, `popup.html`, `icons` and `_locales` directly. If there is an extra nested folder, select that inner folder. Keep this directory in place while the extension is installed.
 

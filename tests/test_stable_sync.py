@@ -29,9 +29,12 @@ class StableSyncTests(unittest.TestCase):
         self.git("config", "user.email", "test@example.invalid")
         self.git("config", "commit.gpgsign", "false")
         self.git("config", "core.autocrlf", "input")
-        self.guides = list((ROOT / "docs").glob("*INSTALL*.md"))
+        self.guides = [ROOT / "docs" / f"{guide}{suffix}.md"
+                       for guide in ("AI_INSTALL", "DOCKER_INSTALL")
+                       for suffix in ("", ".ko")]
         for p in self.guides + [ROOT / f for f in [
-                "README.md", "docker/compose.release.yaml", "compose.yaml",
+                "README.md", "docs/README.ko.md", "docs/DEVELOPMENT.md",
+                "docker/compose.release.yaml", "compose.yaml",
                 "docs/COMPONENT_COMPATIBILITY.md", "synology/package/INFO"]]:
             target = self.root / p.relative_to(ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -57,6 +60,15 @@ class StableSyncTests(unittest.TestCase):
         self.git("merge-base", "--is-ancestor", "v99.1.0-10", "HEAD")
         self.assertEqual(self.git("show", "HEAD:keep.txt"), "main-only work")
         self.assertIn('NASDROP_VERSION: "99.1.0"', self.git("show", "HEAD:compose.yaml"))
+        spk = "nasdrop-99.1.0-10-x86_64.spk"
+        for path in ("README.md", "docs/README.ko.md"):
+            text = self.git("show", "HEAD:" + path)
+            self.assertIn(f"[{spk}]", text)
+            self.assertIn(f"/releases/download/v99.1.0-10/{spk})", text)
+            before = self.git("show", "HEAD^:" + path)
+            self.assertEqual([s for s in before.splitlines() if ".zip" in s],
+                             [s for s in text.splitlines() if ".zip" in s])
+        self.assertIn("synology/dist/" + spk, self.git("show", "HEAD:docs/DEVELOPMENT.md"))
         for p in self.guides + [ROOT / "docker/compose.release.yaml"]:
             text = self.git("show", "HEAD:" + p.relative_to(ROOT).as_posix())
             self.assertIn("nasdrop:99.1.0-10", text)
@@ -76,6 +88,23 @@ class StableSyncTests(unittest.TestCase):
         self.git("switch", "-q", "main")
         self.assertIn("downgrade", self.run_sync("99.1.0-9", False))
         self.assertEqual(head, self.git("rev-parse", "HEAD"))
+
+    def check_missing_link(self, path):
+        page = self.root / path
+        page.write_text(page.read_text(encoding="utf-8").replace("[nasdrop-", "[package-"),
+                        encoding="utf-8")
+        self.git("commit", "-qam", "remove expected link")
+        head = self.git("rev-parse", "HEAD")
+        error = self.run_sync("99.1.0-10", False)
+        self.assertIn("Expected one", error)
+        self.assertIn(path, error)
+        self.assertEqual(head, self.git("rev-parse", "HEAD"))
+
+    def test_missing_english_link_stops_sync(self):
+        self.check_missing_link("README.md")
+
+    def test_missing_korean_link_stops_sync(self):
+        self.check_missing_link("docs/README.ko.md")
 
     def test_conflicting_main_not_overwritten(self):
         (self.root / "backend.py").write_text("local changes\n")
