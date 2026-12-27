@@ -2,6 +2,8 @@
 
 Maintained by [LittleWeirdLab](https://github.com/littleweirdlab0514-web).
 
+<a href="https://buymeacoffee.com/littleweirdlab0514"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
+
 ## Android closed-test volunteers wanted
 
 Already using NASDrop? LittleWeirdLab is recruiting existing NASDrop users to help test the **NASDrop Android companion app** before its public Google Play release.
