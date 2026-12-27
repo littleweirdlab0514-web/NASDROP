@@ -1,13 +1,13 @@
 # NASDrop component compatibility
 
-NASDrop uses one server implementation across Synology and Docker. The Synology package is the reference distribution; Docker packages the same server and web files with only container-specific startup, account, storage, and runtime wiring.
+NASDrop uses one server implementation across Synology and Docker. Docker is the recommended distribution. The native DSM package uses the same server and web application.
 
 ## Current compatibility matrix
 
 | Component | Current line | Server contract |
 | --- | --- | --- |
-| Synology package | 0.9.29-2 release | x86_64 SPK built from the canonical server source with split-archive waiting and a configurable DSM launcher URL |
-| Docker image | 0.9.29-2 stable | The verified amd64/arm64 candidate was promoted by digest to the version, minor, and latest tags |
+| Docker image | 0.9.30-5 stable | GHCR provides linux/amd64 and linux/arm64 images. Use the numbered tag for reproducible installs. |
+| Synology package | 0.9.30-5 release | Alternative x86_64 DSM package from the same server release. |
 | Android app | 0.8.16+ | Uses `job_safe_delete`; older servers keep strict stopped-job deletion |
 | Chrome extension | 0.5.11 release | Retains 0.5.10's GoFile FIFO and capability-gated enqueue, with shorter site-button guidance and an optional Buy Me a Coffee banner |
 

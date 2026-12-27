@@ -9,6 +9,7 @@ Maintained by [LittleWeirdLab](https://github.com/littleweirdlab0514-web).
 **NASDrop is a self-hosted personal download portal, and Docker is the recommended way to run it.** The multi-platform Docker image (amd64/arm64) works on Synology Container Manager, Linux servers, home servers, and Docker Desktop. A native Synology SPK package is also available for DSM 7.1+ on x86_64 models.
 
 - **Recommended — Docker:** [Docker installation guide](docs/DOCKER_INSTALL.md) · [한국어 가이드](docs/DOCKER_INSTALL.ko.md) · [Docker quick start](#run-with-docker)
+- **Installing with an AI assistant?** [Copy the installation prompt](docs/AI_INSTALL.md) · [AI 설치 요청문과 안내서](docs/AI_INSTALL.ko.md)
 - **Alternative — Synology SPK:** [latest SPK release](https://github.com/littleweirdlab0514-web/NASDROP/releases/latest) · [SPK install steps](#install-a-prebuilt-release)
 
 ## Android closed-test volunteers wanted
