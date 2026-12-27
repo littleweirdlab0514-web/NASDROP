@@ -2,6 +2,9 @@
 
 ## Stable Docker and main synchronization
 
+- Add release notes at the top of `CHANGELOG.md`, newest first. Keep the English and Korean landing pages focused on installation.
+- After synchronization, open the SPK links in `README.md` and `docs/README.ko.md`. Check both labels and download URLs against the published asset and compare the build output in `docs/DEVELOPMENT.md`. Check the dedicated Chrome ZIP separately. Only change its link when a new extension package is published.
+
 1. Start the release branch from current main. Keep the previous stable installation pin during candidate testing. Use the new package version in INFO and its base version in Dockerfile, backend and development Compose.
 2. Publish the server release as the latest stable GitHub release and complete the existing verified Docker promotion on main. Either order works. Publishing a tag alone never promotes an image.
 3. Check **Actions → Sync stable Docker installation**. After both events, the numbered, candidate and latest GHCR digests must match. The workflow merges the tag and updates installation files in one normal push. Existing tags stay immutable.

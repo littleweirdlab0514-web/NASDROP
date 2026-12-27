@@ -194,7 +194,11 @@ docker compose restart nasdrop
 
 ## 오프라인 이미지 설치
 
-GitHub 릴리스에는 Docker TAR 파일이 첨부되지 않습니다. 인터넷이 연결된 PC에서 필요한 아키텍처의 이미지를 받은 뒤 전송용 TAR를 직접 만듭니다.
+일부 GitHub 릴리스에는 amd64와 arm64용 Docker TAR 파일이 첨부됩니다.
+
+릴리스 TAR를 사용한다면 실행 전에 `compose.yaml`의 NASDrop 서비스 `image:`를 `docker load`가 출력한 이름으로 바꾸세요. v0.9.30-5의 경우 `nasdrop:0.9.30-5-local-amd64` 또는 `nasdrop:0.9.30-5-local-arm64`입니다.
+
+전송용 TAR를 직접 만들려면 인터넷에 연결된 PC에서 필요한 아키텍처의 이미지를 받아 저장합니다.
 
 ```sh
 docker pull --platform linux/amd64 ghcr.io/littleweirdlab0514-web/nasdrop:0.9.30-5
@@ -208,7 +212,7 @@ docker load -i nasdrop-0.9.30-5-amd64.tar
 docker compose up -d
 ```
 
-ARM64 환경에서는 해당 파일명을 사용하세요. 오프라인 호스트에서는 `docker compose pull`을 실행하지 않습니다. 불러온 이미지는 `compose.yaml`에서 사용하는 번호 태그를 유지합니다. 인터넷 연결 환경에서는 GHCR에서 직접 받으면 Docker가 아키텍처를 자동 선택합니다.
+ARM64 환경에서는 해당 파일명을 사용하세요. 오프라인 호스트에서는 `docker compose pull`을 실행하지 않습니다. 위 명령으로 직접 만든 TAR는 `compose.yaml`에서 사용하는 GHCR 번호 태그를 유지합니다. 인터넷 연결 환경에서는 GHCR에서 직접 받으면 Docker가 아키텍처를 자동 선택합니다.
 
 ## 문제 해결
 

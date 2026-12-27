@@ -219,7 +219,11 @@ In Synology Container Manager, open the running `nasdrop` container's **Terminal
 
 ## Offline image installation
 
-NASDrop does not attach Docker TAR files to GitHub releases. On a connected computer, pull the required architecture and create the transfer file yourself:
+Some GitHub releases include Docker TAR files for amd64 and arm64.
+
+For a release TAR, set the NASDrop service's `image:` in `compose.yaml` to the exact name printed by `docker load` before starting it (v0.9.30-5 examples: `nasdrop:0.9.30-5-local-amd64` or `nasdrop:0.9.30-5-local-arm64`).
+
+To create your own transfer file on a connected computer, pull the required architecture and save it locally.
 
 ```sh
 docker pull --platform linux/amd64 ghcr.io/littleweirdlab0514-web/nasdrop:0.9.30-5
@@ -233,7 +237,7 @@ docker load -i nasdrop-0.9.30-5-amd64.tar
 docker compose up -d
 ```
 
-Use the ARM64 filename when applicable. Skip `docker compose pull` on the offline host; the loaded image retains the numbered GHCR tag used by `compose.yaml`. A normal connected installation should pull from GHCR so Docker selects the architecture automatically.
+Use the ARM64 filename when applicable. Skip `docker compose pull` on the offline host. A TAR created with the commands above retains the numbered GHCR tag used by `compose.yaml`. A normal connected installation should pull from GHCR so Docker selects the architecture automatically.
 
 ## Troubleshooting
 

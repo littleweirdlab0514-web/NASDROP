@@ -13,8 +13,8 @@ NASDrop 확장은 공유 사이트의 다운로드를 NASDrop 서버로 보내�
 
 0.5.16은 VikingFile의 현재 `vik1ngf1le.online` 주소를 지원합니다. 이후 같은 형식의 새 주소가 나오면 그 탭에서 확장 프로그램을 한 번 열어 주세요. Chrome의 임시 현재 탭 권한으로 패키지에 포함된 감지 코드만 해당 탭에 적용하며, 모든 사이트에 대한 상시 권한은 요구하지 않습니다. 기존 ApexDrive, X-Share 및 다른 기능도 그대로 유지합니다.
 
-1. 0.5.16 공개 후 [확장 프로그램 공개 페이지](https://github.com/littleweirdlab0514-web/NASDROP/releases/tag/chrome-v0.5.16)를 엽니다.
-2. **Assets**에서 `NASDrop-Chrome-0.5.16.zip`을 받습니다.
+1. [NASDrop-Chrome-0.5.16.zip](https://github.com/littleweirdlab0514-web/NASDROP/releases/download/v0.9.30-5/NASDrop-Chrome-0.5.16.zip)을 받습니다.
+2. 필요하면 [SHA-256 체크섬](https://github.com/littleweirdlab0514-web/NASDROP/releases/download/v0.9.30-5/NASDrop-Chrome-0.5.16.zip.sha256)으로 파일을 검증합니다.
 3. `Source code (zip)`은 저장소 전체 소스이며, `.spk`는 NAS용 설치 파일입니다. 크롬에는 확장 전용 ZIP을 사용하세요.
 4. ZIP 전체를 `C:\Tools\NASDrop-Chrome`처럼 계속 보관할 폴더에 압축 해제합니다.
 5. 해제한 폴더에 `manifest.json`, `background.js`, `popup.html`, `icons`, `_locales`가 바로 보이는지 확인합니다. 폴더가 한 겹 더 있다면 그 안쪽 폴더를 선택해야 합니다.

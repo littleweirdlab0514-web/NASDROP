@@ -78,9 +78,14 @@ def sync(version):
 
     replace("compose.yaml", r'^        NASDROP_VERSION: "[0-9.]+"$',
             f'        NASDROP_VERSION: "{base}"')
-    replace("README.md", rf"The current NASDrop Server release is {VERSION}",
-            f"The current NASDrop Server release is {version}")
-    replace("README.md", rf"synology/dist/nasdrop-{VERSION}-x86_64.spk",
+    releases = "https://github.com/littleweirdlab0514-web/NASDROP/releases/download"
+    spk = f"nasdrop-{version}-x86_64.spk"
+    for path in ("README.md", "docs/README.ko.md"):
+        # Only server assets follow the server version. Chrome releases are independent.
+        replace(path, rf"\[nasdrop-{VERSION}-x86_64\.spk\]\({re.escape(releases)}"
+                      rf"/v{VERSION}/nasdrop-{VERSION}-x86_64\.spk\)",
+                f"[{spk}]({releases}/v{version}/{spk})")
+    replace("docs/DEVELOPMENT.md", rf"synology/dist/nasdrop-{VERSION}-x86_64\.spk",
             f"synology/dist/nasdrop-{version}-x86_64.spk")
     for component, state in (("Docker image", "stable"), ("Synology package", "release")):
         replace("docs/COMPONENT_COMPATIBILITY.md",
