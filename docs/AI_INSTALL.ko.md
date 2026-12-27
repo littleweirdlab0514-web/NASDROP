@@ -26,7 +26,7 @@ curl -fsSL https://raw.githubusercontent.com/littleweirdlab0514-web/NASDROP/v0.9
 curl -fsSL https://raw.githubusercontent.com/littleweirdlab0514-web/NASDROP/v0.9.30-5/docker/compose.env.example -o .env
 ```
 
-Buildx가 없으면 아래 pull과 로컬 이미지 아키텍처 검사로 확인한다. 파일 내용을 검토하고 개발용 루트 Compose는 사용하지 않는다. **위 태그의 템플릿에는 0.9.29-2가 남아 있다.** 내려받은 compose.yaml에서 nasdrop 서비스의 image 한 줄을 다음과 같이 맞춘다. 정식 이미지가 없으면 임의로 다른 버전을 설치하지 않는다.
+Buildx가 없으면 아래 pull과 로컬 이미지 아키텍처 검사로 확인한다. 파일 내용을 검토하고 개발용 루트 Compose는 사용하지 않는다. Git 태그에 저장된 템플릿에는 이전 이미지가 남아 있을 수 있다. 번호 이미지와 정식 latest의 다이제스트가 일치하는지 확인한 후 compose.yaml의 image를 아래와 같이 맞춘다. 승격 전이라면 기다리거나 main에 고정된 정식 버전을 사용한다.
 
 ```yaml
     image: ghcr.io/littleweirdlab0514-web/nasdrop:0.9.30-5

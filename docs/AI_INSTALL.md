@@ -24,7 +24,7 @@ curl -fsSL https://raw.githubusercontent.com/littleweirdlab0514-web/NASDROP/v0.9
 curl -fsSL https://raw.githubusercontent.com/littleweirdlab0514-web/NASDROP/v0.9.30-5/docker/compose.env.example -o .env
 ```
 
-Without Buildx, verify the platform by pulling and inspecting the image locally. Review both files. Avoid the development Compose file at the repository root. **The v0.9.30-5 template still pins 0.9.29-2.** Set the nasdrop service image in the downloaded compose.yaml as shown below. Stop if the chosen release image is unavailable.
+Without Buildx, verify the platform by pulling and inspecting the image locally. Review both files. Avoid the development Compose file at the repository root. A template frozen in a Git tag can still reference the previous image until promotion. Verify the numbered image is available and matches the promoted latest digest before setting the nasdrop service image as shown below. If promotion is pending, wait or use the stable version pinned on main.
 
 ```yaml
     image: ghcr.io/littleweirdlab0514-web/nasdrop:0.9.30-5

@@ -1,5 +1,12 @@
 # NASDrop 0.9.30 release checklist
 
+## Stable Docker and main synchronization
+
+1. Start the release branch from current main. Keep the previous stable installation pin during candidate testing. Use the new package version in INFO and its base version in Dockerfile, backend and development Compose.
+2. Publish the server release as the latest stable GitHub release and complete the existing verified Docker promotion on main. Either order works. Publishing a tag alone never promotes an image.
+3. Check **Actions → Sync stable Docker installation**. After both events, the numbered, candidate and latest GHCR digests must match. The workflow merges the tag and updates installation files in one normal push. Existing tags stay immutable.
+4. For a conflict, merge the tag into a branch based on main, resolve and review the differences, then merge through a PR. Rerun the sync on main using **Run workflow**. A daily check also reconciles missed events. Never force-push or disable branch protection.
+
 ## 0.9.30-5 VikingFile rotating-domain candidate
 
 - [x] Reproduce the supplied `vik1ngf1le.online` share and confirm `vikingfile.com` redirects the same file ID to that mirror.

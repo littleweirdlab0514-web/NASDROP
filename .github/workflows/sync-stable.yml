@@ -1,0 +1,79 @@
+name: Sync stable Docker installation
+
+on:
+  release:
+    types: [published, released]
+  workflow_run:
+    workflows: ["Docker promote candidate"]
+    types: [completed]
+  workflow_dispatch:
+  # Reconcile releases created by another workflow's GITHUB_TOKEN.
+  schedule:
+    - cron: "37 2 * * *"
+
+permissions:
+  contents: write
+  packages: read
+
+concurrency:
+  group: nasdrop-stable-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      (github.event_name != 'release' || (!github.event.release.prerelease && startsWith(github.event.release.tag_name, 'v'))) &&
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Check stable release and promoted images
+        id: stable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ghcr.io/littleweirdlab0514-web/nasdrop
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-[0-9]+$ ]] || exit 0
+          version=${tag#v}
+          digest() {
+            docker buildx imagetools inspect "$IMAGE:$1" --format '{{json .Manifest}}' |
+              jq -er '.digest // .Digest | select(test("^sha256:[a-f0-9]{64}$"))'
+          }
+          latest=$(digest latest)
+          if ! numbered=$(digest "$version" 2>"$RUNNER_TEMP/inspect.log"); then
+            cat "$RUNNER_TEMP/inspect.log"
+            grep -Eiq 'manifest unknown|not found|404' "$RUNNER_TEMP/inspect.log" || exit 1
+            echo "::notice::Waiting for promotion of $tag"
+            exit 0
+          fi
+          if [[ "$numbered" != "$latest" ]]; then
+            echo "::warning::Waiting for $tag and latest to match"
+            exit 0
+          fi
+          [[ "$(digest candidate-$version)" == "$latest" ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "$tag verified at $latest" >> "$GITHUB_STEP_SUMMARY"
+      - name: Merge the release and update installation files atomically
+        if: steps.stable.outputs.version != ''
+        env:
+          VERSION: ${{ steps.stable.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -I .github/scripts/sync_stable.py "$VERSION"
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')" == "v$VERSION" ]]
+            git push origin HEAD:refs/heads/main
+            echo "Updated main to $VERSION" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Already synchronized" >> "$GITHUB_STEP_SUMMARY"
+          fi
