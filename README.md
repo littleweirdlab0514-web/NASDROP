@@ -6,6 +6,11 @@ Maintained by [LittleWeirdLab](https://github.com/littleweirdlab0514-web).
 
 ![NASDrop dashboard](assets/nasdrop-dashboard.png)
 
+**NASDrop is a self-hosted personal download portal, and Docker is the recommended way to run it.** The multi-platform Docker image (amd64/arm64) works on Synology Container Manager, Linux servers, home servers, and Docker Desktop. A native Synology SPK package is also available for DSM 7.1+ on x86_64 models.
+
+- **Recommended — Docker:** [Docker installation guide](docs/DOCKER_INSTALL.md) · [한국어 가이드](docs/DOCKER_INSTALL.ko.md) · [Docker quick start](#run-with-docker)
+- **Alternative — Synology SPK:** [latest SPK release](https://github.com/littleweirdlab0514-web/NASDROP/releases/latest) · [SPK install steps](#install-a-prebuilt-release)
+
 ## Android closed-test volunteers wanted
 
 Already using NASDrop? LittleWeirdLab is recruiting existing NASDrop users to help test the **NASDrop Android companion app** before its public Google Play release.
@@ -26,7 +31,7 @@ Already using NASDrop? LittleWeirdLab is recruiting existing NASDrop users to he
 > [!TIP]
 > **DSM 7.1 support is now available.** NASDrop has been verified on real DSM 7.1 and DSM 7.2 hardware. The current SPK supports Intel/AMD 64-bit (`x86_64`) Synology NAS models running DSM 7.1 or later.
 
-NASDrop is a self-hosted personal download portal for Synology DSM and Docker hosts. Paste a supported GigaFile, GoFile, Pixeldrain, 1fichier, or Buzzheavier signed direct link, or use the Chrome companion for browser-assisted providers, and the storage server downloads the file directly.
+NASDrop is a self-hosted personal download portal for Docker hosts (recommended) and Synology DSM. Paste a supported GigaFile, GoFile, Pixeldrain, 1fichier, or Buzzheavier signed direct link, or use the Chrome companion for browser-assisted providers, and the storage server downloads the file directly.
 
 **0.9.30-5:** restores browser-assisted VikingFile downloads from the current mirror, adds destination free-space checks with clearer low-storage errors, bounded X-Share retries, and fixes GoFile storage-host DNS resolution and ApexDrive delivery-link handling.
 
@@ -36,7 +41,7 @@ NASDrop is a self-hosted personal download portal for Synology DSM and Docker ho
 
 **0.9.27-7:** fixes X-Share transfers rejected by the provider when NASDrop redeemed the one-time URL with curl's default user agent. X-Share requires the separate Chrome 0.5.9 companion and a real user-completed verification/Download click; pasting its share URL alone is not supported.
 
-**[Download the latest SPK release](https://github.com/littleweirdlab0514-web/NASDROP/releases/latest)**
+**[Run with Docker (recommended)](docs/DOCKER_INSTALL.md)** · [Download the latest SPK release](https://github.com/littleweirdlab0514-web/NASDROP/releases/latest)
 
 ## NASDrop for Chrome companion extension
 
@@ -266,7 +271,7 @@ See the [GoFile request policy](docs/GOFILE_REQUEST_POLICY.md) before changing p
 - Supports pausing, resuming, and deleting jobs, plus clearing completed jobs in bulk
 - Protects direct browser and client-app access with an ID, hashed password, login throttling, and time-limited sessions
 - Detects GoFile rate limits and uses a persistent cooldown circuit breaker
-- Runs as either a native Synology SPK or a multi-platform Docker container on amd64 and arm64 hosts
+- Runs as a multi-platform Docker container on amd64 and arm64 hosts (recommended), or as a native Synology SPK
 
 ### Download method option
 
@@ -288,26 +293,9 @@ The optional **Single connection** mode writes one resumable temporary file with
 - `assets/`: Documentation screenshots and translated setup guides
 - `.github/`: Release and container publishing workflows
 
-## Install a prebuilt release
-
-1. Open the [latest GitHub release](https://github.com/littleweirdlab0514-web/NASDROP/releases/latest) and download the `x86_64.spk` asset.
-2. In DSM, open **Package Center > Manual Install**.
-3. Select the downloaded SPK and review the manual-install warning and license.
-4. Complete the installation, then grant the NASDrop package account access to a destination folder as described below.
-5. Open NASDrop from its DSM icon or service address. On a **new** installation, sign in with temporary ID `nasdrop` and password `nasdrop`, then change **both** immediately. An update keeps existing custom credentials.
-
-The package supports DSM 7.1 or later on Intel/AMD 64-bit (`x86_64`) Synology NAS models. DSM 7.1 and DSM 7.2 have both been verified on real hardware. ARM models are not supported yet. Because this is not an official Package Center listing, GitHub releases are the only supported distribution channel and updates are installed manually.
-
-NASDrop does not select a default download folder during installation. A download cannot start until a writable destination is selected either as the default destination or for that individual job.
-
-> [!IMPORTANT]
-> **After every update, open NASDrop Settings and select the default download folder again before adding new jobs.** Even if the previous path still appears, reselect it once so NASDrop can confirm that the package account still has write permission.
-
-When upgrading from an older release, the former automatically assigned `/volume2/downloads` value is cleared. A different destination that was explicitly selected by the administrator may remain visible, but it should still be selected again after the update as described above.
-
 ## Run with Docker
 
-The Docker image is suitable for Synology Container Manager, ordinary Linux servers, home servers, and Docker Desktop. Published images target both `linux/amd64` and `linux/arm64`.
+**Docker is the recommended installation method.** The Docker image is suitable for Synology Container Manager, ordinary Linux servers, home servers, and Docker Desktop. Published images target both `linux/amd64` and `linux/arm64`.
 
 For complete instructions for Synology Container Manager, Linux, Windows, macOS, permissions, updates, backups, offline images, and troubleshooting, see the **[Docker installation guide](docs/DOCKER_INSTALL.md)**. A **[Korean guide](docs/DOCKER_INSTALL.ko.md)** is also available.
 
@@ -364,6 +352,26 @@ docker compose up -d
 Optional host-side automatic update scripts are included for Synology/Linux and Windows. They follow only the formally promoted `latest` image, back up `/config`, wait for the NASDrop health check, and restore the retained previous image when the new container is unhealthy. See the Docker installation guides for Task Scheduler, cron, and DSM Task Scheduler setup.
 
 After an update, open **Settings** and select the default download folder again. For access outside the local network, place NASDrop behind an HTTPS reverse proxy and do not expose plain HTTP port `8791` directly to the internet.
+
+## Install a prebuilt release
+
+> [!NOTE]
+> The SPK is an alternative for Synology DSM. For most setups, [Docker](#run-with-docker) is recommended.
+
+1. Open the [latest GitHub release](https://github.com/littleweirdlab0514-web/NASDROP/releases/latest) and download the `x86_64.spk` asset.
+2. In DSM, open **Package Center > Manual Install**.
+3. Select the downloaded SPK and review the manual-install warning and license.
+4. Complete the installation, then grant the NASDrop package account access to a destination folder as described below.
+5. Open NASDrop from its DSM icon or service address. On a **new** installation, sign in with temporary ID `nasdrop` and password `nasdrop`, then change **both** immediately. An update keeps existing custom credentials.
+
+The package supports DSM 7.1 or later on Intel/AMD 64-bit (`x86_64`) Synology NAS models. DSM 7.1 and DSM 7.2 have both been verified on real hardware. ARM models are not supported yet. Because this is not an official Package Center listing, GitHub releases are the only supported distribution channel and updates are installed manually.
+
+NASDrop does not select a default download folder during installation. A download cannot start until a writable destination is selected either as the default destination or for that individual job.
+
+> [!IMPORTANT]
+> **After every update, open NASDrop Settings and select the default download folder again before adding new jobs.** Even if the previous path still appears, reselect it once so NASDrop can confirm that the package account still has write permission.
+
+When upgrading from an older release, the former automatically assigned `/volume2/downloads` value is cleared. A different destination that was explicitly selected by the administrator may remain visible, but it should still be selected again after the update as described above.
 
 ## Opening NASDrop and setting up client login
 
