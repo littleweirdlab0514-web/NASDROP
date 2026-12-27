@@ -26,6 +26,8 @@ Already using NASDrop? LittleWeirdLab is recruiting existing NASDrop users to he
 
 NASDrop is a self-hosted personal download portal for Synology DSM and Docker hosts. Paste a supported GigaFile, GoFile, Pixeldrain, 1fichier, or Buzzheavier signed direct link, or use the Chrome companion for browser-assisted providers, and the storage server downloads the file directly.
 
+**0.9.30-5:** restores browser-assisted VikingFile downloads from the current mirror, adds destination free-space checks with clearer low-storage errors, bounded X-Share retries, and fixes GoFile storage-host DNS resolution and ApexDrive delivery-link handling.
+
 **0.9.29-2:** recognizes split-archive volumes even when each part arrives through a separate supported-service link. NASDrop keeps unmistakably numbered volumes in the private work queue, combines only matching provider/destination/name families, and retries extraction when another volume arrives. If 7-Zip reports that a later volume is still missing, the whole set returns to waiting instead of publishing raw archives or failing. Supported layouts are `.7z.001`, `.zip.001`, `.rar.001`, `.z01` plus `.zip`, `.part01.rar`, and legacy `.rar` plus `.r00`. Synology administrators can also set the DSM icon to open a complete HTTPS reverse-proxy address.
 
 1fichier shares (`https://1fichier.com/?<id>`) can be added in the NASDrop web portal. Enter a file password if the share requires one; this is different from an archive extraction password. Free 1fichier downloads follow the site's wait/guest-slot/daily limits, run one connection at a time, and restart from zero after interruption. On 2026-09-28, four sequential NAS transfers completed, including the deferred owner and the following job after the daily limit reset. NASDrop does not bypass CAPTCHA, provider limits, or account requirements.
@@ -38,12 +40,12 @@ NASDrop is a self-hosted personal download portal for Synology DSM and Docker ho
 
 Send supported download buttons directly to your own NASDrop server, manage the queue, and choose automatic extraction without repeatedly opening the NAS web portal. The extension is a companion client, not a standalone downloader or a replacement for the server.
 
-- **Chrome extension 0.5.11 is the current GitHub companion release. It retains GoFile's ordered click queue and the current AkiraBox, X-Share, and Pixeldrain controls, with shorter popup guidance and a Buy Me a Coffee banner.**
+- **Chrome extension 0.5.15 is the current GitHub companion release. It fixes ApexDrive Download-button interception and retains GoFile's ordered click queue, the AkiraBox, X-Share, and Pixeldrain controls, shorter popup guidance, and a Buy Me a Coffee banner. VikingFile's current mirror uses companion 0.5.16 from the v0.9.30-5 tagged source.**
 - **[Installation, updates, permissions and usage](chrome-extension/README.md)**
 - **[Step-by-step installation guide in Korean](chrome-extension/INSTALL.ko.md)**
-- **Compatible NASDrop Server 0.9.26-6 includes the protected GigaFile handoff and the security hardening described below.**
+- **The current NASDrop Server release is 0.9.30-5.**
 
-NASDrop Server 0.9.29-2 remains compatible with older Chrome companions for their existing providers. X-Share requires Chrome 0.5.7 or later, and GoFile's persistent asynchronous registration requires Chrome 0.5.10 or later plus the advertised server capability.
+NASDrop Server 0.9.30-5 remains compatible with older Chrome companions for their existing providers. X-Share requires Chrome 0.5.7 or later, and GoFile's persistent asynchronous registration requires Chrome 0.5.10 or later plus the advertised server capability.
 
 Extract the ZIP into a permanent folder, open `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked** for the folder containing `manifest.json`. Connect using your own NASDrop address and ID/password, with a writable default download folder configured on the server. For updates, replace the unpacked files, click **Reload**, and refresh open provider pages. ZIP installations do not update automatically.
 
@@ -56,6 +58,13 @@ The extension supports English, Korean, Japanese and Chinese, with a manual lang
 
 > [!WARNING]
 > **Third-party service changes may break NASDrop.** NASDrop depends on external download websites and APIs. Providers may change their policies, terms, authentication, URL formats, rate limits, APIs, or download mechanisms without notice. Such changes may cause some or all NASDrop download functions to stop working temporarily or permanently. Continued compatibility and uninterrupted availability are not guaranteed.
+
+## What's new in 0.9.30-5
+
+- Restores browser-assisted VikingFile downloads from the current `vik1ngf1le.online` mirror and recognizes the supported rotating share-domain patterns. Load Chrome companion 0.5.16 from the v0.9.30-5 tagged source for the current mirror.
+- Adds destination free-space checks and clearer low-storage errors.
+- Adds bounded X-Share retries and browser-assisted reauthentication on compatible clients.
+- Fixes GoFile storage-host DNS resolution and ApexDrive delivery-link handling.
 
 ## What's new in 0.9.29-2
 
@@ -378,7 +387,7 @@ Build the SPK with Windows PowerShell and Python 3.11 or later. The build tool p
 .\synology\build-spk.ps1
 ```
 
-The output is `synology/dist/nasdrop-0.9.29-2-x86_64.spk`. Building from source does not make the package an official Synology Package Center application.
+The output is `synology/dist/nasdrop-0.9.30-5-x86_64.spk`. Building from source does not make the package an official Synology Package Center application.
 
 Release validation details are in [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md). The consolidated [provider and security policy](docs/PROVIDER_AND_SECURITY_POLICY.md), provider filename handling in [docs/PROVIDER_FILENAME_GUIDE.md](docs/PROVIDER_FILENAME_GUIDE.md), and DSM launcher-title rules in [docs/DSM_LAUNCHER_GUIDE.md](docs/DSM_LAUNCHER_GUIDE.md) are mandatory references for future changes.
 
