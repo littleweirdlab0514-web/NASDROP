@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
           fetch-depth: 0
@@ -60,6 +60,9 @@ jobs:
           [[ "$(digest candidate-$version)" == "$latest" ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "$tag verified at $latest" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test merge, repeated runs, conflicts and downgrade prevention
+        if: steps.stable.outputs.version != ''
+        run: python3 -m unittest discover -s tests -p test_stable_sync.py
       - name: Merge the release and update installation files atomically
         if: steps.stable.outputs.version != ''
         env:
